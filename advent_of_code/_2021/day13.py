@@ -48,7 +48,8 @@ def parse(filename: str) -> tuple[Paper, list[Fold]]:
     with open(filename) as f:
         coords, raw_folds = f.read().split("\n\n")
 
-    xs, ys = [], []
+    xs: list[int] = []
+    ys: list[int] = []
     for line in coords.splitlines():
         x, _, y = line.partition(",")
         xs.append(int(x))

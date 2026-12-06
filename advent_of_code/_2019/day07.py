@@ -5,6 +5,8 @@ from operator import add
 from operator import eq
 from operator import lt
 from operator import mul
+from operator import not_
+from operator import truth
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -45,7 +47,7 @@ def int_eq(a: int, b: int) -> int:
 
 
 THREE_OPS = {ADD: add, MUL: mul, LT: int_lt, EQ: int_eq}
-TWO_OPS = {JIT: lambda n: n, JIF: lambda n: not n}
+TWO_OPS = {JIT: truth, JIF: not_}
 ONE_OP = frozenset((INPUT, OUTPUT))
 
 
