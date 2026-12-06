@@ -32,7 +32,7 @@ OPTIONAL_KEYS = frozenset(("cid",))
 
 def parse(filename: str) -> Generator[dict[str, str]]:
     with open(filename) as f:
-        chunk = []
+        chunk: list[str] = []
         # the ('', ) ensures the last chunk gets yielded
         for line in itertools.chain(f.read().splitlines(), ("",)):
             if line:

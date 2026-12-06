@@ -41,7 +41,7 @@ def part1(filename: str) -> int:
 
     total = 0
     for row in range(mrow):
-        locs = []
+        locs: list[tuple[int, int]] = []
         for col in range(mcol + 1):
             if "0" <= engine[row, col] <= "9":
                 locs.append((row, col))
