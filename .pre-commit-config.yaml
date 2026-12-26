@@ -22,6 +22,12 @@ repos:
   hooks:
   - id: pretty-format-yaml
     args: [--autofix]
+- repo: https://github.com/mxr/mirrors-arbitre
+  rev: b55449a0754b438074f9b5fdc65b40faa032282d  # frozen: v3.1.0
+  hooks:
+  - id: arbitre
+    args: [--profile=correctness, --fix]
+    additional_dependencies: [shellcheck-py==0.12.0.1]
 - repo: https://github.com/mxr/mirrors-ty
   rev: 1e4414c175bba02399dd995906fa4c2f7dd19e9b  # frozen: v1.5.0
   hooks:
@@ -63,11 +69,6 @@ repos:
     additional_dependencies:
     - dijkstar
     - types-setuptools
-- repo: https://github.com/rhysd/actionlint
-  rev: 914e7df21a07ef503a81201c76d2b11c789d3fca  # frozen: v1.7.12
-  hooks:
-  - id: actionlint
-    additional_dependencies: [github.com/wasilibs/go-shellcheck/cmd/shellcheck@v0.12.0]
 - repo: https://github.com/tombi-toml/tombi-pre-commit
   rev: 5cc0c4cc287dae6446dfa03319daaa93bce5568f  # frozen: v1.12.1
   hooks:
