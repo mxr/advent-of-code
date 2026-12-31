@@ -47,13 +47,6 @@ class Map:
         return min_dists[self.height - 1, self.width - 1]
 
 
-def parse(filename: str) -> Map:
-    with open(filename) as f:
-        grid = [[int(n) for n in line.strip()] for line in f]
-
-    return Map(grid)
-
-
 def part1(filename: str) -> int:
     m = parse(filename)
 
@@ -65,6 +58,13 @@ def part2(filename: str) -> int:
     m.expand()
 
     return m.risk()
+
+
+def parse(filename: str) -> Map:
+    with open(filename) as f:
+        grid = [[int(n) for n in line.strip()] for line in f]
+
+    return Map(grid)
 
 
 if __name__ == "__main__":

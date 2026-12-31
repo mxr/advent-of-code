@@ -8,20 +8,15 @@ if TYPE_CHECKING:
     from collections.abc import Generator
 
 
-def parse(filename: str) -> Generator[Counter[str]]:
-    with open(filename) as f:
-        for line in f:
-            steps: Counter[str] = Counter()
-            i = 0
-            while i < len(line) - 1:
-                if line[i] == "e" or line[i] == "w":
-                    steps[line[i]] += 1
-                    i += 1
-                else:
-                    steps[line[i : i + 2]] += 1
-                    i += 2
+DELTAS = tuple(permutations((-1, 0, 1), r=3))
 
-            yield steps
+
+def part1(filename: str) -> int:
+    return execute(filename, 0)
+
+
+def part2(filename: str) -> int:
+    return execute(filename, 100)
 
 
 def execute(filename: str, days: int) -> int:
@@ -42,14 +37,6 @@ def execute(filename: str, days: int) -> int:
         b = nb.copy()
 
     return sum(v == "b" for v in b.values())
-
-
-DELTAS = tuple(permutations((-1, 0, 1), r=3))
-
-
-def neighbors(q: int, r: int, s: int) -> Generator[tuple[int, int, int]]:
-    for qd, rd, sd in DELTAS:
-        yield q + qd, r + rd, s + sd
 
 
 @functools.lru_cache(maxsize=1)
@@ -85,12 +72,25 @@ def flip(filename: str) -> dict[tuple[int, int, int], str]:
     return b
 
 
-def part1(filename: str) -> int:
-    return execute(filename, 0)
+def parse(filename: str) -> Generator[Counter[str]]:
+    with open(filename) as f:
+        for line in f:
+            steps: Counter[str] = Counter()
+            i = 0
+            while i < len(line) - 1:
+                if line[i] == "e" or line[i] == "w":
+                    steps[line[i]] += 1
+                    i += 1
+                else:
+                    steps[line[i : i + 2]] += 1
+                    i += 2
+
+            yield steps
 
 
-def part2(filename: str) -> int:
-    return execute(filename, 100)
+def neighbors(q: int, r: int, s: int) -> Generator[tuple[int, int, int]]:
+    for qd, rd, sd in DELTAS:
+        yield q + qd, r + rd, s + sd
 
 
 if __name__ == "__main__":

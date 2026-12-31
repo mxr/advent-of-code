@@ -18,19 +18,6 @@ TYPES_S = ("HIGH", "ONE", "TWO", "THREE", "FULL", "FOUR", "FIVE")
 TYPES = {t: i for i, t in enumerate(TYPES_S)}
 
 
-def mctype(mc: list[tuple[str, int]]) -> str:
-    if len(mc) == 1:
-        return "FIVE"
-    (_, c1), (_, c2), *_ = mc
-    if c1 == 4:
-        return "FOUR"
-    if c1 == 3:
-        return "FULL" if c2 == 2 else "THREE"
-    if c1 == 2:
-        return "TWO" if c2 == 2 else "ONE"
-    return "HIGH"
-
-
 SortKey = NewType("SortKey", tuple[int, int, int, int, int, int])
 
 
@@ -68,6 +55,27 @@ def key_part2(hand: str) -> SortKey:
     return SortKey((TYPES[mctype_part2()], *strengths))
 
 
+def mctype(mc: list[tuple[str, int]]) -> str:
+    if len(mc) == 1:
+        return "FIVE"
+    (_, c1), (_, c2), *_ = mc
+    if c1 == 4:
+        return "FOUR"
+    if c1 == 3:
+        return "FULL" if c2 == 2 else "THREE"
+    if c1 == 2:
+        return "TWO" if c2 == 2 else "ONE"
+    return "HIGH"
+
+
+def part1(filename: str) -> int:
+    return solve(filename, key_part1)
+
+
+def part2(filename: str) -> int:
+    return solve(filename, key_part2)
+
+
 def solve(filename: str, key: Callable[[str], SortKey]) -> int:
     return sum(
         i * bid
@@ -86,14 +94,6 @@ def parse(filename: str) -> tuple[tuple[str, int], ...]:
                 yield card, int(rbid)
 
     return tuple(gen())
-
-
-def part1(filename: str) -> int:
-    return solve(filename, key_part1)
-
-
-def part2(filename: str) -> int:
-    return solve(filename, key_part2)
 
 
 if __name__ == "__main__":

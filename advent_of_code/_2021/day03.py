@@ -5,12 +5,6 @@ if TYPE_CHECKING:
     from collections.abc import Generator
 
 
-def parse(filename: str) -> Generator[str]:
-    with open(filename) as f:
-        for line in f:
-            yield line.strip()
-
-
 def part1(filename: str) -> int:
     first = next(parse(filename))
     gamma_counter = [int(c == "1") for c in first]
@@ -33,6 +27,12 @@ def part2(filename: str) -> int:
     lc = find_least_common(words)
 
     return int(mc, 2) * int(lc, 2)
+
+
+def parse(filename: str) -> Generator[str]:
+    with open(filename) as f:
+        for line in f:
+            yield line.strip()
 
 
 FIND_MOST = "MOST"

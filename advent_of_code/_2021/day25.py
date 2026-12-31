@@ -36,18 +36,13 @@ class Map:
 
         return moved
 
-    def ini(self) -> Generator[tuple[int, int]]:
-        for i in range(self.height):
-            yield i, (i + 1) % self.height
-
     def jnj(self) -> Generator[tuple[int, int]]:
         for j in range(self.width):
             yield j, (j + 1) % self.width
 
-
-def parse(filename: str) -> Map:
-    with open(filename) as f:
-        return Map([list(line.strip()) for line in f])
+    def ini(self) -> Generator[tuple[int, int]]:
+        for i in range(self.height):
+            yield i, (i + 1) % self.height
 
 
 def part1(filename: str) -> int:
@@ -58,6 +53,11 @@ def part1(filename: str) -> int:
         c += 1
 
     return c
+
+
+def parse(filename: str) -> Map:
+    with open(filename) as f:
+        return Map([list(line.strip()) for line in f])
 
 
 def part2(filename: str) -> int:

@@ -25,27 +25,6 @@ class Rule(NamedTuple):
 Ticket = NewType("Ticket", list[int])
 
 
-def parse(filename: str) -> tuple[list[Rule], Ticket, list[Ticket]]:
-    with open(filename) as f:
-        raw_rules, raw_yours, raw_nearby = f.read().split("\n\n")
-
-    rules = []
-    for r in raw_rules.split("\n"):
-        raw_name, _, raw_ranges = r.partition(":")
-        ranges = [Range(int(mn), int(mx)) for mn, mx in RE.findall(raw_ranges)]
-
-        rules.append(Rule(raw_name.strip(), ranges))
-
-    yours = Ticket([int(t) for t in raw_yours.splitlines()[-1].split(",")])
-
-    nearby = [
-        Ticket([int(t) for t in ticket.split(",")])
-        for ticket in raw_nearby.splitlines()[1:]
-    ]
-
-    return rules, yours, nearby
-
-
 def part1(filename: str) -> int:
     rules, _, nearby = parse(filename)
 
@@ -91,6 +70,27 @@ def part2(filename: str) -> int:
             product *= yours[position]
 
     return product
+
+
+def parse(filename: str) -> tuple[list[Rule], Ticket, list[Ticket]]:
+    with open(filename) as f:
+        raw_rules, raw_yours, raw_nearby = f.read().split("\n\n")
+
+    rules = []
+    for r in raw_rules.split("\n"):
+        raw_name, _, raw_ranges = r.partition(":")
+        ranges = [Range(int(mn), int(mx)) for mn, mx in RE.findall(raw_ranges)]
+
+        rules.append(Rule(raw_name.strip(), ranges))
+
+    yours = Ticket([int(t) for t in raw_yours.splitlines()[-1].split(",")])
+
+    nearby = [
+        Ticket([int(t) for t in ticket.split(",")])
+        for ticket in raw_nearby.splitlines()[1:]
+    ]
+
+    return rules, yours, nearby
 
 
 def valid(ticket: Ticket, rules: list[Rule]) -> bool:

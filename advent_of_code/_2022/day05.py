@@ -6,6 +6,30 @@ RE = re.compile(r"\d+")
 SKIP = frozenset(("[", "]", " "))
 
 
+def part1(filename: str) -> int:
+    initial_stacks, nums = parse(filename)
+    stacks = [list(s) for s in initial_stacks]
+
+    for amt, s1, s2 in nums:
+        stacks[s1], top = stacks[s1][:-amt], reversed(stacks[s1][-amt:])
+        stacks[s2].extend(top)
+
+    print("".join(s[-1] for s in stacks), end=" ")
+    return -1
+
+
+def part2(filename: str) -> int:
+    initial_stacks, nums = parse(filename)
+    stacks = [list(s) for s in initial_stacks]
+
+    for amt, s1, s2 in nums:
+        stacks[s1], top = stacks[s1][:-amt], stacks[s1][-amt:]
+        stacks[s2].extend(top)
+
+    print("".join(s[-1] for s in stacks), end=" ")
+    return -1
+
+
 @functools.cache
 def parse(filename: str) -> tuple[list[tuple[str, ...]], list[tuple[int, int, int]]]:
     with open(filename) as f:
@@ -33,30 +57,6 @@ def parse(filename: str) -> tuple[list[tuple[str, ...]], list[tuple[int, int, in
         nums.append((amt, s1, s2))
 
     return initial_stacks, nums
-
-
-def part1(filename: str) -> int:
-    initial_stacks, nums = parse(filename)
-    stacks = [list(s) for s in initial_stacks]
-
-    for amt, s1, s2 in nums:
-        stacks[s1], top = stacks[s1][:-amt], reversed(stacks[s1][-amt:])
-        stacks[s2].extend(top)
-
-    print("".join(s[-1] for s in stacks), end=" ")
-    return -1
-
-
-def part2(filename: str) -> int:
-    initial_stacks, nums = parse(filename)
-    stacks = [list(s) for s in initial_stacks]
-
-    for amt, s1, s2 in nums:
-        stacks[s1], top = stacks[s1][:-amt], stacks[s1][-amt:]
-        stacks[s2].extend(top)
-
-    print("".join(s[-1] for s in stacks), end=" ")
-    return -1
 
 
 if __name__ == "__main__":

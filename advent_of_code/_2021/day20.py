@@ -12,9 +12,6 @@ class Image:
             {(i, j): c for i, row in enumerate(inp) for j, c in enumerate(row)}
         )
 
-    def _new_grid(self) -> defaultdict[tuple[int, int], str]:
-        return defaultdict(lambda: ".")
-
     def apply(self, n: int) -> None:
         for k in range(n):
             ng = self._new_grid()
@@ -41,12 +38,8 @@ class Image:
     def count(self) -> int:
         return sum(v == "#" for v in self.grid.values())
 
-
-def parse(filename: str) -> Image:
-    with open(filename) as f:
-        e, i = f.read().split("\n\n")
-
-    return Image(e, [list(s) for s in i.splitlines()])
+    def _new_grid(self) -> defaultdict[tuple[int, int], str]:
+        return defaultdict(lambda: ".")
 
 
 def part1(filename: str) -> int:
@@ -62,6 +55,13 @@ def execute(filename: str, n: int) -> int:
     i.apply(n)
 
     return i.count()
+
+
+def parse(filename: str) -> Image:
+    with open(filename) as f:
+        e, i = f.read().split("\n\n")
+
+    return Image(e, [list(s) for s in i.splitlines()])
 
 
 if __name__ == "__main__":

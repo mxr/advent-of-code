@@ -1,9 +1,12 @@
 from collections import Counter
 
 
-def parse(filename: str) -> list[int]:
-    with open(filename) as f:
-        return [int(f) for f in f.read().split(",")]
+def part1(filename: str) -> int:
+    return execute(filename, 80)
+
+
+def part2(filename: str) -> int:
+    return execute(filename, 256)
 
 
 def execute(filename: str, days: int) -> int:
@@ -23,12 +26,9 @@ def execute(filename: str, days: int) -> int:
     return sum(ages.values())
 
 
-def part1(filename: str) -> int:
-    return execute(filename, 80)
-
-
-def part2(filename: str) -> int:
-    return execute(filename, 256)
+def parse(filename: str) -> list[int]:
+    with open(filename) as f:
+        return [int(f) for f in f.read().split(",")]
 
 
 if __name__ == "__main__":

@@ -23,24 +23,10 @@ class Map:
         }
 
 
-def parse(filename: str) -> Map:
-    with open(filename) as f:
-        return Map([[int(n) for n in line.strip()] for line in f])
-
-
 def part1(filename: str) -> int:
     m = parse(filename)
 
     return sum(p + 1 for p, _, _ in low_points(m))
-
-
-def low_points(m: Map) -> Generator[tuple[int, int, int]]:
-    return (
-        (p, i, j)
-        for i, row in enumerate(m.grid)
-        for j, p in enumerate(row)
-        if all(p < n for n, _, _ in m.neighbors[i, j])
-    )
 
 
 def part2(filename: str) -> int:
@@ -73,6 +59,20 @@ def part2(filename: str) -> int:
         prod *= b
 
     return prod
+
+
+def parse(filename: str) -> Map:
+    with open(filename) as f:
+        return Map([[int(n) for n in line.strip()] for line in f])
+
+
+def low_points(m: Map) -> Generator[tuple[int, int, int]]:
+    return (
+        (p, i, j)
+        for i, row in enumerate(m.grid)
+        for j, p in enumerate(row)
+        if all(p < n for n, _, _ in m.neighbors[i, j])
+    )
 
 
 if __name__ == "__main__":

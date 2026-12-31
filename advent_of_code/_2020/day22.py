@@ -1,16 +1,6 @@
 from collections import deque
 
 
-def parse(filename: str) -> tuple[deque[int], deque[int]]:
-    with open(filename) as f:
-        p1, p2 = f.read().split("\n\n")
-
-    p1d = deque(int(line) for line in p1.splitlines()[1:])
-    p2d = deque(int(line) for line in p2.splitlines()[1:])
-
-    return p1d, p2d
-
-
 def part1(filename: str) -> int:
     p1d, p2d = parse(filename)
 
@@ -53,6 +43,16 @@ def part2(filename: str) -> int:
     w = p1d if recursive_combat(p1d, p2d) else p2d
 
     return sum(i * n for i, n in enumerate(reversed(w), start=1))
+
+
+def parse(filename: str) -> tuple[deque[int], deque[int]]:
+    with open(filename) as f:
+        p1, p2 = f.read().split("\n\n")
+
+    p1d = deque(int(line) for line in p1.splitlines()[1:])
+    p2d = deque(int(line) for line in p2.splitlines()[1:])
+
+    return p1d, p2d
 
 
 if __name__ == "__main__":

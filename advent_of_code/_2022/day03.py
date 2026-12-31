@@ -5,16 +5,6 @@ if TYPE_CHECKING:
     from collections.abc import Generator
 
 
-@functools.cache
-def parse(filename: str) -> tuple[str, ...]:
-    def gen() -> Generator[str]:
-        with open(filename) as f:
-            for line in f:
-                yield line.strip()
-
-    return tuple(gen())
-
-
 def part1(filename: str) -> int:
     def common() -> Generator[str]:
         for r in parse(filename):
@@ -34,6 +24,16 @@ def part2(filename: str) -> int:
             i += 3
 
     return sum(ord(c) - (96 if "a" <= c <= "z" else 38) for c in common())
+
+
+@functools.cache
+def parse(filename: str) -> tuple[str, ...]:
+    def gen() -> Generator[str]:
+        with open(filename) as f:
+            for line in f:
+                yield line.strip()
+
+    return tuple(gen())
 
 
 if __name__ == "__main__":

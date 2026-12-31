@@ -15,6 +15,9 @@ class Ferry:
         self.height, self.width = len(self.seats), len(self.seats[0])
         self._seen: set[SeatHash] = {self._hash()}
 
+    def count(self) -> int:
+        return sum(seat == "#" for row in self.seats for seat in row)
+
     def sit(self, part: int) -> bool:
         if part == 1:
             neighbor_func, limit = self._neighbors, 4
@@ -52,12 +55,6 @@ class Ferry:
 
         self._seen.add(h)
         return False
-
-    def count(self) -> int:
-        return sum(seat == "#" for row in self.seats for seat in row)
-
-    def _hash(self) -> SeatHash:
-        return SeatHash(tuple(tuple(row) for row in self.seats))
 
     def _neighbors(self, i: int, j: int) -> Generator[str]:
         for i_delta, j_delta in (
@@ -109,10 +106,16 @@ class Ferry:
             None,
         )
 
+    def _hash(self) -> SeatHash:
+        return SeatHash(tuple(tuple(row) for row in self.seats))
 
-def parse(filename: str) -> Ferry:
-    with open(filename) as f:
-        return Ferry([list(line.strip()) for line in f])
+
+def part1(filename: str) -> int:
+    return execute(filename, 1)
+
+
+def part2(filename: str) -> int:
+    return execute(filename, 2)
 
 
 def execute(filename: str, part: int) -> int:
@@ -124,12 +127,9 @@ def execute(filename: str, part: int) -> int:
     return ferry.count()
 
 
-def part1(filename: str) -> int:
-    return execute(filename, 1)
-
-
-def part2(filename: str) -> int:
-    return execute(filename, 2)
+def parse(filename: str) -> Ferry:
+    with open(filename) as f:
+        return Ferry([list(line.strip()) for line in f])
 
 
 if __name__ == "__main__":

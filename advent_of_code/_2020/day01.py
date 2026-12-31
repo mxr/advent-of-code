@@ -4,21 +4,6 @@ if TYPE_CHECKING:
     from collections.abc import Generator
 
 
-def parse(filename: str) -> Generator[int]:
-    with open(filename) as f:
-        for raw in f:
-            yield int(raw)
-
-
-def find(nums: list[int], target: int) -> tuple[int, int]:
-    mapping = {target - n: n for n in nums}
-    for n1, n2 in mapping.items():
-        if n2 in mapping:
-            return n1, n2
-
-    return 0, 0
-
-
 def part1(filename: str) -> int:
     n1, n2 = find(list(parse(filename)), 2020)
 
@@ -34,6 +19,21 @@ def part2(filename: str) -> int:
             return n * n2 * n3
 
     return -1
+
+
+def parse(filename: str) -> Generator[int]:
+    with open(filename) as f:
+        for raw in f:
+            yield int(raw)
+
+
+def find(nums: list[int], target: int) -> tuple[int, int]:
+    mapping = {target - n: n for n in nums}
+    for n1, n2 in mapping.items():
+        if n2 in mapping:
+            return n1, n2
+
+    return 0, 0
 
 
 if __name__ == "__main__":

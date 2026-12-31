@@ -60,20 +60,6 @@ class Board:
         return self._won
 
 
-def parse(filename: str) -> tuple[list[int], list[Board]]:
-    with open(filename) as f:
-        drawing = [int(n) for n in next(f).split(",")]
-
-        boards = []
-        for group in itertools.batched(f, 6, strict=True):
-            _, *lines = group
-            grid = [[Cell(int(n)) for n in line.split()] for line in lines]
-
-            boards.append(Board(grid))
-
-    return drawing, boards
-
-
 def part1(filename: str) -> int:
     drawing, boards = parse(filename)
     for num in drawing:
@@ -96,6 +82,20 @@ def part2(filename: str) -> int:
                     return board.score(num)
 
     return -1
+
+
+def parse(filename: str) -> tuple[list[int], list[Board]]:
+    with open(filename) as f:
+        drawing = [int(n) for n in next(f).split(",")]
+
+        boards = []
+        for group in itertools.batched(f, 6, strict=True):
+            _, *lines = group
+            grid = [[Cell(int(n)) for n in line.split()] for line in lines]
+
+            boards.append(Board(grid))
+
+    return drawing, boards
 
 
 if __name__ == "__main__":

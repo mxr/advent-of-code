@@ -30,6 +30,14 @@ KEYS = frozenset(
 OPTIONAL_KEYS = frozenset(("cid",))
 
 
+def part1(filename: str) -> int:
+    return sum(validate_part1(chunk) for chunk in parse(filename))
+
+
+def part2(filename: str) -> int:
+    return sum(validate_part2(chunk) for chunk in parse(filename))
+
+
 def parse(filename: str) -> Generator[dict[str, str]]:
     with open(filename) as f:
         chunk: list[str] = []
@@ -40,18 +48,6 @@ def parse(filename: str) -> Generator[dict[str, str]]:
             else:
                 yield {k: v for c in chunk for k, v in RE_PAIR.findall(c)}
                 chunk = []
-
-
-def part1(filename: str) -> int:
-    return sum(validate_part1(chunk) for chunk in parse(filename))
-
-
-def validate_part1(chunk: dict[str, str]) -> bool:
-    return KEYS.difference(chunk) <= OPTIONAL_KEYS
-
-
-def part2(filename: str) -> int:
-    return sum(validate_part2(chunk) for chunk in parse(filename))
 
 
 def validate_part2(chunk: dict[str, str]) -> bool:
@@ -65,6 +61,10 @@ def validate_part2(chunk: dict[str, str]) -> bool:
         and validate_eye(chunk["ecl"])
         and validate_passport(chunk["pid"])
     )
+
+
+def validate_part1(chunk: dict[str, str]) -> bool:
+    return KEYS.difference(chunk) <= OPTIONAL_KEYS
 
 
 def validate_year(val: str, start: int, end: int) -> bool:

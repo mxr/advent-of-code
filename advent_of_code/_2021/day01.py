@@ -4,12 +4,6 @@ if TYPE_CHECKING:
     from collections.abc import Generator
 
 
-def parse(filename: str) -> Generator[int]:
-    with open(filename) as f:
-        for line in f:
-            yield int(line)
-
-
 def part1(filename: str) -> int:
     prev, *nums = parse(filename)
 
@@ -35,6 +29,12 @@ def part2(filename: str) -> int:
         ppprev, pprev, prev = pprev, prev, n
 
     return num_inc
+
+
+def parse(filename: str) -> Generator[int]:
+    with open(filename) as f:
+        for line in f:
+            yield int(line)
 
 
 if __name__ == "__main__":

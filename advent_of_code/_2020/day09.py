@@ -6,10 +6,21 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
 
 
-def parse(filename: str) -> Generator[int]:
-    with open(filename) as f:
-        for line in f:
-            yield int(line)
+def part2(filename: str) -> int:
+    target = part1(filename)
+
+    nums = list(parse(filename))
+
+    for i in range(len(nums)):
+        s = 0
+        for j in range(i, len(nums)):
+            s += nums[j]
+            if s > target:
+                break
+            elif s == target:
+                return min(nums[i : j + 1]) + max(nums[i : j + 1])
+
+    return -1
 
 
 def part1(filename: str) -> int:
@@ -36,21 +47,10 @@ def find(nums: Iterable[int], target: int) -> tuple[int, int]:
     return 0, 0
 
 
-def part2(filename: str) -> int:
-    target = part1(filename)
-
-    nums = list(parse(filename))
-
-    for i in range(len(nums)):
-        s = 0
-        for j in range(i, len(nums)):
-            s += nums[j]
-            if s > target:
-                break
-            elif s == target:
-                return min(nums[i : j + 1]) + max(nums[i : j + 1])
-
-    return -1
+def parse(filename: str) -> Generator[int]:
+    with open(filename) as f:
+        for line in f:
+            yield int(line)
 
 
 if __name__ == "__main__":

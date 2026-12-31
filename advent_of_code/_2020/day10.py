@@ -6,12 +6,6 @@ if TYPE_CHECKING:
     from collections.abc import Generator
 
 
-def parse(filename: str) -> Generator[int]:
-    with open(filename) as f:
-        for line in f:
-            yield int(line)
-
-
 def part1(filename: str) -> int:
     nums = [0]  # outlet
     nums.extend(sorted(parse(filename)))
@@ -39,6 +33,12 @@ def part2(filename: str) -> int:
         )
 
     return count_ways(0)
+
+
+def parse(filename: str) -> Generator[int]:
+    with open(filename) as f:
+        for line in f:
+            yield int(line)
 
 
 if __name__ == "__main__":

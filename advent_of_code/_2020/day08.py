@@ -11,36 +11,9 @@ class Instruction(NamedTuple):
     val: int
 
 
-def parse(filename: str) -> Generator[Instruction]:
-    with open(filename) as f:
-        for line in f:
-            name, _, val = line.partition(" ")
-            yield Instruction(name, int(val))
-
-
 def part1(filename: str) -> int:
     instructions = list(parse(filename))
     return execute(instructions)[1]
-
-
-def execute(instructions: list[Instruction]) -> tuple[bool, int]:
-    seen = set()
-    ip, acc = 0, 0
-    while ip < len(instructions):
-        if ip in seen:
-            return True, acc
-        seen.add(ip)
-
-        instr = instructions[ip]
-        if instr.cmd == "acc":
-            acc += instr.val
-            ip += 1
-        elif instr.cmd == "jmp":
-            ip += instr.val
-        else:
-            ip += 1
-
-    return False, acc
 
 
 def part2(filename: str) -> int:
@@ -65,6 +38,33 @@ def part2(filename: str) -> int:
             return acc
 
     return -1
+
+
+def parse(filename: str) -> Generator[Instruction]:
+    with open(filename) as f:
+        for line in f:
+            name, _, val = line.partition(" ")
+            yield Instruction(name, int(val))
+
+
+def execute(instructions: list[Instruction]) -> tuple[bool, int]:
+    seen = set()
+    ip, acc = 0, 0
+    while ip < len(instructions):
+        if ip in seen:
+            return True, acc
+        seen.add(ip)
+
+        instr = instructions[ip]
+        if instr.cmd == "acc":
+            acc += instr.val
+            ip += 1
+        elif instr.cmd == "jmp":
+            ip += instr.val
+        else:
+            ip += 1
+
+    return False, acc
 
 
 if __name__ == "__main__":

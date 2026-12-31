@@ -12,8 +12,9 @@ class Paper:
         self.marks = marks
         self.height, self.width = len(marks), len(marks[0])
 
-    def mark(self, i: int, j: int) -> None:
-        self.marks[i][j] = True
+    @override
+    def __str__(self) -> str:
+        return "\n".join("".join("#" if m else "." for m in row) for row in self.marks)
 
     def fold(self, fold: Fold) -> None:
         if fold.dim == "x":
@@ -39,9 +40,27 @@ class Paper:
 
         self.height, self.width = len(self.marks), len(self.marks[0])
 
-    @override
-    def __str__(self) -> str:
-        return "\n".join("".join("#" if m else "." for m in row) for row in self.marks)
+    def mark(self, i: int, j: int) -> None:
+        self.marks[i][j] = True
+
+
+def part1(filename: str) -> int:
+    paper, folds = parse(filename)
+
+    paper.fold(folds[0])
+
+    return sum(m for row in paper.marks for m in row)
+
+
+def part2(filename: str) -> int:
+    paper, folds = parse(filename)
+
+    for fold in folds:
+        paper.fold(fold)
+
+    print("\n", paper, sep="")
+
+    return -1
 
 
 def parse(filename: str) -> tuple[Paper, list[Fold]]:
@@ -67,25 +86,6 @@ def parse(filename: str) -> tuple[Paper, list[Fold]]:
         folds.append(Fold(dim, val))
 
     return paper, folds
-
-
-def part1(filename: str) -> int:
-    paper, folds = parse(filename)
-
-    paper.fold(folds[0])
-
-    return sum(m for row in paper.marks for m in row)
-
-
-def part2(filename: str) -> int:
-    paper, folds = parse(filename)
-
-    for fold in folds:
-        paper.fold(fold)
-
-    print("\n", paper, sep="")
-
-    return -1
 
 
 if __name__ == "__main__":

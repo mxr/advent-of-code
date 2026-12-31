@@ -4,11 +4,6 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 
-def parse(filename: str) -> list[int]:
-    with open(filename) as f:
-        return [int(f) for f in f.read().split(",")]
-
-
 def part1(filename: str) -> int:
     return execute(filename, fuel_part1)
 
@@ -30,6 +25,11 @@ def execute(filename: str, fuel_func: Callable[[int, int], int]) -> int:
             min_fuel = m
 
     return min_fuel
+
+
+def parse(filename: str) -> list[int]:
+    with open(filename) as f:
+        return [int(f) for f in f.read().split(",")]
 
 
 def fuel_part1(crab: int, i: int) -> int:

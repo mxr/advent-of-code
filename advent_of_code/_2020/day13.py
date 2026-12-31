@@ -5,20 +5,6 @@ if TYPE_CHECKING:
     from collections.abc import Generator
 
 
-def parse_part1(filename: str) -> Generator[int]:
-    with open(filename) as f:
-        yield int(next(f))
-        yield from (int(t) for t in next(f).split(",") if not t.startswith("x"))
-
-
-def parse_part2(filename: str) -> dict[int, int]:
-    with open(filename) as f:
-        next(f)
-        return {
-            i: int(t) for i, t in enumerate(next(f).split(",")) if not t.startswith("x")
-        }
-
-
 def part1(filename: str) -> int:
     start, *times = parse_part1(filename)
 
@@ -28,6 +14,12 @@ def part1(filename: str) -> int:
     )
 
     return bus_id * (wait_time - start)
+
+
+def parse_part1(filename: str) -> Generator[int]:
+    with open(filename) as f:
+        yield int(next(f))
+        yield from (int(t) for t in next(f).split(",") if not t.startswith("x"))
 
 
 def part2(filename: str) -> int:
@@ -41,6 +33,14 @@ def part2(filename: str) -> int:
         step *= t
 
     return ts
+
+
+def parse_part2(filename: str) -> dict[int, int]:
+    with open(filename) as f:
+        next(f)
+        return {
+            i: int(t) for i, t in enumerate(next(f).split(",")) if not t.startswith("x")
+        }
 
 
 if __name__ == "__main__":

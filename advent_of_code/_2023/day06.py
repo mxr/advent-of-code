@@ -5,16 +5,6 @@ import re
 RE = re.compile(r"\d+")
 
 
-@functools.cache
-def parse(filename: str) -> tuple[int, ...]:
-    with open(filename) as f:
-        return tuple(int(m.group()) for m in RE.finditer(f.read()))
-
-
-def race(n: int, t: int, d: int) -> bool:
-    return n * (t - n) > d
-
-
 def part1(filename: str) -> int:
     p = 1
 
@@ -63,6 +53,16 @@ def part2(filename: str) -> int:
             lo = m + 1
 
     return e - s + 1
+
+
+@functools.cache
+def parse(filename: str) -> tuple[int, ...]:
+    with open(filename) as f:
+        return tuple(int(m.group()) for m in RE.finditer(f.read()))
+
+
+def race(n: int, t: int, d: int) -> bool:
+    return n * (t - n) > d
 
 
 if __name__ == "__main__":

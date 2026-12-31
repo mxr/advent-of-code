@@ -4,34 +4,10 @@ import sys
 from typing import cast
 
 
-@functools.cache
-def parse(
-    filename: str,
-) -> tuple[tuple[int, ...], dict[str, tuple[str, tuple[tuple[int, int, int], ...]]]]:
-    with open(filename) as f:
-        rseeds, *chunks = f.read().split("\n\n")
+def part1(filename: str) -> int:
+    seeds, mappings = parse(filename)
 
-        seeds = tuple(int(n) for n in rseeds.removeprefix("seeds: ").split())
-
-        maps = {}
-        for chunk in chunks:
-            title, *rnums = chunk.splitlines()
-            src, _, dst = title.removesuffix(" map:").partition("-to-")
-            mappings = tuple(
-                sorted(
-                    (
-                        cast(
-                            "tuple[int, int, int]", tuple(int(rn) for rn in rns.split())
-                        )
-                        for rns in rnums
-                    ),
-                    key=lambda ns: ns[1],
-                )
-            )
-
-            maps[src] = (dst, mappings)
-
-    return seeds, maps
+    return min(location(s, mappings) for s in seeds)
 
 
 def location(
@@ -47,12 +23,6 @@ def location(
         curr = nxt
 
     return val
-
-
-def part1(filename: str) -> int:
-    seeds, mappings = parse(filename)
-
-    return min(location(s, mappings) for s in seeds)
 
 
 def part2(filename: str) -> int:
@@ -87,6 +57,36 @@ def part2(filename: str) -> int:
         m = min(m, min(ranges)[0])
 
     return m
+
+
+@functools.cache
+def parse(
+    filename: str,
+) -> tuple[tuple[int, ...], dict[str, tuple[str, tuple[tuple[int, int, int], ...]]]]:
+    with open(filename) as f:
+        rseeds, *chunks = f.read().split("\n\n")
+
+        seeds = tuple(int(n) for n in rseeds.removeprefix("seeds: ").split())
+
+        maps = {}
+        for chunk in chunks:
+            title, *rnums = chunk.splitlines()
+            src, _, dst = title.removesuffix(" map:").partition("-to-")
+            mappings = tuple(
+                sorted(
+                    (
+                        cast(
+                            "tuple[int, int, int]", tuple(int(rn) for rn in rns.split())
+                        )
+                        for rns in rnums
+                    ),
+                    key=lambda ns: ns[1],
+                )
+            )
+
+            maps[src] = (dst, mappings)
+
+    return seeds, maps
 
 
 if __name__ == "__main__":

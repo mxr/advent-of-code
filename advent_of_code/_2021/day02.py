@@ -10,13 +10,6 @@ class Vector(NamedTuple):
     value: int
 
 
-def parse(filename: str) -> Generator[Vector]:
-    with open(filename) as f:
-        for line in f:
-            p1, _, p2 = line.partition(" ")
-            yield Vector(p1, int(p2))
-
-
 def part1(filename: str) -> int:
     hor, ver = 0, 0
 
@@ -44,6 +37,13 @@ def part2(filename: str) -> int:
             aim -= v.value
 
     return hor * ver
+
+
+def parse(filename: str) -> Generator[Vector]:
+    with open(filename) as f:
+        for line in f:
+            p1, _, p2 = line.partition(" ")
+            yield Vector(p1, int(p2))
 
 
 if __name__ == "__main__":

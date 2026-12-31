@@ -9,15 +9,6 @@ if TYPE_CHECKING:
 RE = re.compile(r"(\d+) (\w+ \w+) bags?")
 
 
-def parse(filename: str) -> Generator[tuple[str, list[tuple[int, str]]]]:
-    with open(filename) as f:
-        for line in f:
-            first, _, rest = line.partition(" contain ")
-            outer = first[: -len(" bags")]
-            inner = [(int(n), cast("str", (c))) for (n, c) in RE.findall(rest)]
-            yield outer, inner
-
-
 def part1(filename: str) -> int:
     mapping = dict(parse(filename))
     can_contain = 0
@@ -48,6 +39,15 @@ def part2(filename: str) -> int:
         return 1 + sum(n * count_bags(c) for n, c in mapping[color])
 
     return count_bags("shiny gold") - 1
+
+
+def parse(filename: str) -> Generator[tuple[str, list[tuple[int, str]]]]:
+    with open(filename) as f:
+        for line in f:
+            first, _, rest = line.partition(" contain ")
+            outer = first[: -len(" bags")]
+            inner = [(int(n), cast("str", (c))) for (n, c) in RE.findall(rest)]
+            yield outer, inner
 
 
 if __name__ == "__main__":

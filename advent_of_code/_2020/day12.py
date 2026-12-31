@@ -12,6 +12,9 @@ class Ship:
         self.direction = "E"
         self.x, self.y = 0, 0
 
+    def dist(self) -> int:
+        return abs(self.x) + abs(self.y)
+
     def move(self, direction: str, dist: int) -> None:
         if direction == "N":
             self.y -= dist
@@ -29,15 +32,15 @@ class Ship:
             new_index = (dir_index + steps) % len(DIRS)
             self.direction = DIRS[new_index]
 
-    def dist(self) -> int:
-        return abs(self.x) + abs(self.y)
-
 
 class ShipWithWaypoint:
     def __init__(self) -> None:
         self.direction = "E"
         self.x, self.y = 0, 0
         self.wx, self.wy = 10, -1  # relative coords
+
+    def dist(self) -> int:
+        return abs(self.x) + abs(self.y)
 
     def move(self, direction: str, dist: int) -> None:
         if direction == "N":
@@ -63,15 +66,6 @@ class ShipWithWaypoint:
                 # no movement
                 pass
 
-    def dist(self) -> int:
-        return abs(self.x) + abs(self.y)
-
-
-def parse(filename: str) -> Generator[tuple[str, int]]:
-    with open(filename) as f:
-        for line in f:
-            yield line[0], int(line[1:])
-
 
 def part1(filename: str) -> int:
     s = Ship()
@@ -87,6 +81,12 @@ def part2(filename: str) -> int:
         s.move(direction, dist)
 
     return s.dist()
+
+
+def parse(filename: str) -> Generator[tuple[str, int]]:
+    with open(filename) as f:
+        for line in f:
+            yield line[0], int(line[1:])
 
 
 if __name__ == "__main__":

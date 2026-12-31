@@ -13,13 +13,6 @@ class Mapping(NamedTuple):
     outs: list[set[str]]
 
 
-def parse(filename: str) -> Generator[Mapping]:
-    with open(filename) as f:
-        for line in f:
-            ins, _, outs = line.partition(" | ")
-            yield Mapping([set(i) for i in ins.split()], [set(j) for j in outs.split()])
-
-
 LENS = {
     2,  # one
     4,  # four,
@@ -34,6 +27,13 @@ def part1(filename: str) -> int:
 
 def part2(filename: str) -> int:
     return sum(decode(m) for m in parse(filename))
+
+
+def parse(filename: str) -> Generator[Mapping]:
+    with open(filename) as f:
+        for line in f:
+            ins, _, outs = line.partition(" | ")
+            yield Mapping([set(i) for i in ins.split()], [set(j) for j in outs.split()])
 
 
 def decode(m: Mapping) -> int:

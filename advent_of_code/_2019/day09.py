@@ -22,28 +22,6 @@ REL = 9
 HALT = 99
 
 
-@functools.cache
-def parse(filename: str) -> tuple[int, ...]:
-    with open(filename) as f:
-        return tuple(int(n) for n in f.read().split(","))
-
-
-def modes_code(code: int) -> tuple[str, int]:
-    pm, oc = code // 100, code % 100
-    return str(pm).zfill(3), oc
-
-
-def with_mode(modes: str, codes: dict[int, int], ip: int, rel: int, offset: int) -> int:
-    m = modes[-offset]
-    if m == "0":
-        return codes[ip + offset]
-    elif m == "1":
-        return ip + offset
-    else:
-        assert m == "2"
-        return codes[ip + offset] + rel
-
-
 def int_lt(a: int, b: int) -> int:
     return int(lt(a, b))
 
@@ -55,6 +33,20 @@ def int_eq(a: int, b: int) -> int:
 THREE_OPS = {ADD: add, MUL: mul, LT: int_lt, EQ: int_eq}
 TWO_OPS = {JIT: truth, JIF: not_}
 ONE_OP = frozenset((INPUT, OUTPUT, REL))
+
+
+def part1(filename: str) -> int:
+    solve(filename, 1)
+    return -1
+
+
+def part2(filename: str) -> int:
+    solve(filename, 2)
+    return -1
+
+
+def solve(filename: str, inp: int) -> None:
+    print(run(defaultdict(int, enumerate(parse(filename))), inp))
 
 
 def run(codes: dict[int, int], inp: int) -> list[int]:
@@ -97,18 +89,26 @@ def run(codes: dict[int, int], inp: int) -> list[int]:
     return out
 
 
-def solve(filename: str, inp: int) -> None:
-    print(run(defaultdict(int, enumerate(parse(filename))), inp))
+def modes_code(code: int) -> tuple[str, int]:
+    pm, oc = code // 100, code % 100
+    return str(pm).zfill(3), oc
 
 
-def part1(filename: str) -> int:
-    solve(filename, 1)
-    return -1
+def with_mode(modes: str, codes: dict[int, int], ip: int, rel: int, offset: int) -> int:
+    m = modes[-offset]
+    if m == "0":
+        return codes[ip + offset]
+    elif m == "1":
+        return ip + offset
+    else:
+        assert m == "2"
+        return codes[ip + offset] + rel
 
 
-def part2(filename: str) -> int:
-    solve(filename, 2)
-    return -1
+@functools.cache
+def parse(filename: str) -> tuple[int, ...]:
+    with open(filename) as f:
+        return tuple(int(n) for n in f.read().split(","))
 
 
 if __name__ == "__main__":

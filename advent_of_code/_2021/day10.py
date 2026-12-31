@@ -18,12 +18,6 @@ class ScoreType(Enum):
     ILLEGAL = "illegal"
 
 
-def parse(filename: str) -> Generator[str]:
-    with open(filename) as f:
-        for line in f:
-            yield line.strip()
-
-
 def part1(filename: str) -> int:
     return sum(s for st, s in line_scores(parse(filename)) if st == ScoreType.ILLEGAL)
 
@@ -34,6 +28,12 @@ def part2(filename: str) -> int:
             s for st, s in line_scores(parse(filename)) if st == ScoreType.INCOMPLETE
         )
     )
+
+
+def parse(filename: str) -> Generator[str]:
+    with open(filename) as f:
+        for line in f:
+            yield line.strip()
 
 
 def line_scores(lines: Iterable[str]) -> Generator[tuple[ScoreType, int]]:

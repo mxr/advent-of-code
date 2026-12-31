@@ -13,6 +13,24 @@ class Node:
     n: int
     nn: Node | None = None
 
+    @override
+    def __repr__(self) -> str:
+        ns = []
+        c: Node | None = self
+        while c is not None:
+            ns.append(c.n)
+            c = c.nn
+
+        return f"Node({ns!r})"
+
+    def by_nums(self) -> dict[int, Node]:
+        d = {}
+        c: Node | None = self
+        while c is not None:
+            d[c.n] = c
+            c = c.nn
+        return d
+
     @staticmethod
     def from_nums(nums: Iterable[int]) -> Node:
         f, *r = nums
@@ -30,20 +48,6 @@ class Node:
         assert self.nn is not None
         return self.nn
 
-    def by_nums(self) -> dict[int, Node]:
-        d = {}
-        c: Node | None = self
-        while c is not None:
-            d[c.n] = c
-            c = c.nn
-        return d
-
-    def tail(self) -> Node:
-        c = self
-        while c.nn is not None:
-            c = c.nn
-        return c
-
     def size(self) -> int:
         size = 0
         c: Node | None = self
@@ -53,15 +57,45 @@ class Node:
 
         return size
 
-    @override
-    def __repr__(self) -> str:
-        ns = []
-        c: Node | None = self
-        while c is not None:
-            ns.append(c.n)
+    def tail(self) -> Node:
+        c = self
+        while c.nn is not None:
             c = c.nn
+        return c
 
-        return f"Node({ns!r})"
+
+def part1(filename: str) -> int:
+    cups = Node.from_nums(parse(filename))
+
+    moved = execute(cups, 100)
+
+    nums = []
+    c: Node | None = moved
+    while c is not None:
+        nums.append(c.n)
+        c = c.nn
+
+    i = nums.index(1)
+
+    return int("".join(str(c) for c in chain(nums[i + 1 :], nums[:i])))
+
+
+def part2(filename: str) -> int:
+    nums = list(parse(filename))
+    cups = Node.from_nums(chain(nums, range(max(nums) + 1, 1_000_000 + 1)))
+
+    moved = execute(cups, 10_000_000)
+
+    c = moved
+    while True:
+        if c.n == 1:
+            break
+        c = c.next()
+
+    cn1 = c.next()
+    cn2 = cn1.next()
+
+    return cn1.n * cn2.n
 
 
 def parse(filename: str) -> Generator[int]:
@@ -106,40 +140,6 @@ def execute(cups: Node, moves: int) -> Node:
         tail = h
 
     return cups
-
-
-def part1(filename: str) -> int:
-    cups = Node.from_nums(parse(filename))
-
-    moved = execute(cups, 100)
-
-    nums = []
-    c: Node | None = moved
-    while c is not None:
-        nums.append(c.n)
-        c = c.nn
-
-    i = nums.index(1)
-
-    return int("".join(str(c) for c in chain(nums[i + 1 :], nums[:i])))
-
-
-def part2(filename: str) -> int:
-    nums = list(parse(filename))
-    cups = Node.from_nums(chain(nums, range(max(nums) + 1, 1_000_000 + 1)))
-
-    moved = execute(cups, 10_000_000)
-
-    c = moved
-    while True:
-        if c.n == 1:
-            break
-        c = c.next()
-
-    cn1 = c.next()
-    cn2 = cn1.next()
-
-    return cn1.n * cn2.n
 
 
 if __name__ == "__main__":

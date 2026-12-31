@@ -31,6 +31,13 @@ class Cube(NamedTuple):
     def bound(self) -> int:
         return max(self.xr.bound(), self.yr.bound(), self.zr.bound())
 
+    def envelopes(self, o: Cube) -> bool:
+        return (
+            self.xr.start <= o.xr.start <= o.xr.end <= self.xr.end
+            and self.yr.start <= o.yr.start <= o.yr.end <= self.yr.end
+            and self.zr.start <= o.zr.start <= o.zr.end <= self.zr.end
+        )
+
     def overlaps(self, o: Cube) -> bool:
         return (
             self.xr.start <= o.xr.end
@@ -41,11 +48,11 @@ class Cube(NamedTuple):
             and self.zr.end >= o.zr.start
         )
 
-    def envelopes(self, o: Cube) -> bool:
+    def volume(self) -> int:
         return (
-            self.xr.start <= o.xr.start <= o.xr.end <= self.xr.end
-            and self.yr.start <= o.yr.start <= o.yr.end <= self.yr.end
-            and self.zr.start <= o.zr.start <= o.zr.end <= self.zr.end
+            (self.xr.end - self.xr.start + 1)
+            * (self.yr.end - self.yr.start + 1)
+            * (self.zr.end - self.zr.start + 1)
         )
 
     def without(self, o: Cube) -> Generator[Cube]:
@@ -82,13 +89,6 @@ class Cube(NamedTuple):
             post = Range(o.zr.end + 1, s.zr.end)
             yield Cube(s.xr, s.yr, post)
 
-    def volume(self) -> int:
-        return (
-            (self.xr.end - self.xr.start + 1)
-            * (self.yr.end - self.yr.start + 1)
-            * (self.zr.end - self.zr.start + 1)
-        )
-
 
 class Command(NamedTuple):
     pos: str
@@ -112,15 +112,6 @@ class Core:
 
     def count_on(self) -> int:
         return sum(sum(row) for face in self.cubes for row in face)
-
-
-def parse(filename: str) -> Generator[Command]:
-    with open(filename) as f:
-        for line in f:
-            pos, _, ranges = line.partition(" ")
-            xr, yr, zr = (Range(int(s), int(e)) for s, e in RE.findall(ranges))
-
-            yield Command(pos, Cube(xr, yr, zr))
 
 
 def part1(filename: str) -> int:
@@ -153,6 +144,15 @@ def part2(filename: str) -> int:
                     distinct.update(d.without(cube))
 
     return sum(d.volume() for d in distinct)
+
+
+def parse(filename: str) -> Generator[Command]:
+    with open(filename) as f:
+        for line in f:
+            pos, _, ranges = line.partition(" ")
+            xr, yr, zr = (Range(int(s), int(e)) for s, e in RE.findall(ranges))
+
+            yield Command(pos, Cube(xr, yr, zr))
 
 
 if __name__ == "__main__":

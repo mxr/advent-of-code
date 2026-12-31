@@ -3,18 +3,18 @@ import functools
 import itertools
 
 
-@functools.cache
-def parse(filename: str) -> tuple[tuple[str, ...], ...]:
-    with open(filename) as f:
-        return tuple(tuple(line.strip()) for line in f)
-
-
 def part1(filename: str) -> int:
     return sum_dists(parse(filename), 2)
 
 
 def part2(filename: str) -> int:
     return sum_dists(parse(filename), 1000000)
+
+
+@functools.cache
+def parse(filename: str) -> tuple[tuple[str, ...], ...]:
+    with open(filename) as f:
+        return tuple(tuple(line.strip()) for line in f)
 
 
 def sum_dists(universe: tuple[tuple[str, ...], ...], mult: int) -> int:

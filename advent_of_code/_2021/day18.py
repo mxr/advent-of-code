@@ -15,12 +15,6 @@ RE_D = re.compile(r"\d+")
 RE_T = re.compile(r"\d{2,}")
 
 
-def parse(filename: str) -> Generator[str]:
-    with open(filename) as f:
-        for line in f:
-            yield line.strip()
-
-
 def part1(filename: str) -> int:
     sns = parse(filename)
 
@@ -39,6 +33,12 @@ def part2(filename: str) -> int:
         m = max(m, mag(sreduce(add(sn1, sn2))), mag(sreduce(add(sn2, sn1))))
 
     return m
+
+
+def parse(filename: str) -> Generator[str]:
+    with open(filename) as f:
+        for line in f:
+            yield line.strip()
 
 
 def add(sn1: str, sn2: str) -> str:

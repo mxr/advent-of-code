@@ -23,21 +23,6 @@ EQ = 8
 HALT = 99
 
 
-@functools.cache
-def parse(filename: str) -> tuple[int, ...]:
-    with open(filename) as f:
-        return tuple(int(n) for n in f.read().split(","))
-
-
-def modes_code(code: int) -> tuple[str, int]:
-    pm, oc = code // 100, code % 100
-    return str(pm).zfill(3), oc
-
-
-def with_mode(modes: str, codes: list[int], ip: int, offset: int) -> int:
-    return codes[ip + offset] if modes[-offset] == "0" else ip + offset
-
-
 def int_lt(a: int, b: int) -> int:
     return int(lt(a, b))
 
@@ -49,6 +34,47 @@ def int_eq(a: int, b: int) -> int:
 THREE_OPS = {ADD: add, MUL: mul, LT: int_lt, EQ: int_eq}
 TWO_OPS = {JIT: truth, JIF: not_}
 ONE_OP = frozenset((INPUT, OUTPUT))
+
+
+def part1(filename: str) -> int:
+    codes = parse(filename)
+    m = 0
+
+    for ps in permutations(range(5)):
+        prev = 0
+        for p in ps:
+            amp = run(list(codes), p)
+            next(amp)
+            prev = must(amp.send(prev))
+        m = max(m, prev)
+
+    return m
+
+
+def part2(filename: str) -> int:
+    codes = parse(filename)
+    m = 0
+
+    for ps in permutations(range(5, 10)):
+        amps = cycle([run(list(codes), p) for p in ps])
+        prev = 0
+        try:
+            while True:
+                amp = next(amps)
+                next(amp)
+                prev = must(amp.send(prev))
+        except StopIteration:
+            pass
+
+        m = max(m, prev)
+
+    return m
+
+
+@functools.cache
+def parse(filename: str) -> tuple[int, ...]:
+    with open(filename) as f:
+        return tuple(int(n) for n in f.read().split(","))
 
 
 # generator IO technique adapted from anthonywritescode
@@ -93,44 +119,18 @@ def run(codes: list[int], inp: int) -> Generator[int | None, int]:
     return
 
 
+def modes_code(code: int) -> tuple[str, int]:
+    pm, oc = code // 100, code % 100
+    return str(pm).zfill(3), oc
+
+
+def with_mode(modes: str, codes: list[int], ip: int, offset: int) -> int:
+    return codes[ip + offset] if modes[-offset] == "0" else ip + offset
+
+
 def must[T](t: T | None) -> T:
     assert t is not None
     return t
-
-
-def part1(filename: str) -> int:
-    codes = parse(filename)
-    m = 0
-
-    for ps in permutations(range(5)):
-        prev = 0
-        for p in ps:
-            amp = run(list(codes), p)
-            next(amp)
-            prev = must(amp.send(prev))
-        m = max(m, prev)
-
-    return m
-
-
-def part2(filename: str) -> int:
-    codes = parse(filename)
-    m = 0
-
-    for ps in permutations(range(5, 10)):
-        amps = cycle([run(list(codes), p) for p in ps])
-        prev = 0
-        try:
-            while True:
-                amp = next(amps)
-                next(amp)
-                prev = must(amp.send(prev))
-        except StopIteration:
-            pass
-
-        m = max(m, prev)
-
-    return m
 
 
 if __name__ == "__main__":
