@@ -21,11 +21,7 @@ class Map:
         self.height, self.width = len(self.grid), len(self.grid[0])
 
     def risk(self) -> int:
-        # mypy has weak support for defaultdict with lambda
-        # potentially related:
-        # https://github.com/python/mypy/issues/1205
-        # https://github.com/python/mypy/issues/7217
-        graph = Graph(defaultdict(lambda: defaultdict(dict)))  # type: ignore
+        graph = Graph(defaultdict(dict))
 
         for i in range(self.height):
             for j in range(self.width):
