@@ -27,7 +27,8 @@ class Node:
 
     def next(self) -> Node:
         # should only be called when we know this isn't null
-        return self.nn  # type: ignore
+        assert self.nn is not None
+        return self.nn
 
     def by_nums(self) -> dict[int, Node]:
         d = {}
