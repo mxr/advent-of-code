@@ -6,16 +6,6 @@ if TYPE_CHECKING:
     from collections.abc import Generator
 
 
-@functools.cache
-def parse(filename: str) -> tuple[tuple[int, ...], ...]:
-    def gen() -> Generator[tuple[int, ...]]:
-        with open(filename) as f:
-            for line in f:
-                yield tuple(int(n) for n in line.split())
-
-    return tuple(gen())
-
-
 def part1(filename: str) -> int:
     t = 0
     for seq in parse(filename):
@@ -56,6 +46,16 @@ def part2(filename: str) -> int:
         t += seqs[0][0]
 
     return t
+
+
+@functools.cache
+def parse(filename: str) -> tuple[tuple[int, ...], ...]:
+    def gen() -> Generator[tuple[int, ...]]:
+        with open(filename) as f:
+            for line in f:
+                yield tuple(int(n) for n in line.split())
+
+    return tuple(gen())
 
 
 if __name__ == "__main__":

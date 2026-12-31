@@ -27,18 +27,18 @@ class Validator:
         # fmt: on
 
 
-def parse(filename: str) -> Generator[tuple[Validator, str]]:
-    with open(filename) as f:
-        for left, right, char, pw in RE.findall(f.read()):
-            yield Validator(int(left), int(right), char), cast("str", pw)
-
-
 def part1(filename: str) -> int:
     return sum(v.valid_part1(pw) for v, pw in parse(filename))
 
 
 def part2(filename: str) -> int:
     return sum(v.valid_part2(pw) for v, pw in parse(filename))
+
+
+def parse(filename: str) -> Generator[tuple[Validator, str]]:
+    with open(filename) as f:
+        for left, right, char, pw in RE.findall(f.read()):
+            yield Validator(int(left), int(right), char), cast("str", pw)
 
 
 if __name__ == "__main__":

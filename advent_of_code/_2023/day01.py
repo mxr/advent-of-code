@@ -2,12 +2,6 @@ import functools
 import re
 
 
-@functools.cache
-def parse(filename: str) -> tuple[str, ...]:
-    with open(filename) as f:
-        return tuple(f.read().splitlines())
-
-
 def part1(filename: str) -> int:
     return sum(
         (
@@ -28,16 +22,22 @@ FWD_RE = re.compile("|".join(f"({n})" for n in FWDS))
 REV_RE = re.compile("|".join(f"({n})" for n in REVS))
 
 
-def first(m: re.Match[str] | None) -> str:
-    assert m is not None
-    return m.group(0)
-
-
 def part2(filename: str) -> int:
     return sum(
         FWDS[first(FWD_RE.search(line))] * 10 + REVS[first(REV_RE.search(line[::-1]))]
         for line in parse(filename)
     )
+
+
+@functools.cache
+def parse(filename: str) -> tuple[str, ...]:
+    with open(filename) as f:
+        return tuple(f.read().splitlines())
+
+
+def first(m: re.Match[str] | None) -> str:
+    assert m is not None
+    return m.group(0)
 
 
 if __name__ == "__main__":

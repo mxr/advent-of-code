@@ -8,28 +8,6 @@ if TYPE_CHECKING:
     from collections.abc import Generator
 
 
-@functools.cache
-def parse(filename: str) -> tuple[dict[tuple[int, int], str], list[tuple[int, int]]]:
-    with open(filename) as f:
-        engine: dict[tuple[int, int], str] = defaultdict(lambda: ".")
-        parts: list[tuple[int, int]] = []
-
-        for row, line in enumerate(f):
-            for col, c in enumerate(line.strip()):
-                engine[row, col] = c
-                if not ("0" <= c <= "9") and c != ".":
-                    parts.append((row, col))
-
-    return engine, parts
-
-
-def neighbors(row: int, col: int) -> Generator[tuple[int, int]]:
-    for r in (-1, 0, 1):
-        for c in (-1, 0, 1):
-            if r or c:
-                yield row + r, col + c
-
-
 def part1(filename: str) -> int:
     engine, parts = parse(filename)
 
@@ -83,6 +61,28 @@ def part2(filename: str) -> int:
         )
 
     return total
+
+
+@functools.cache
+def parse(filename: str) -> tuple[dict[tuple[int, int], str], list[tuple[int, int]]]:
+    with open(filename) as f:
+        engine: dict[tuple[int, int], str] = defaultdict(lambda: ".")
+        parts: list[tuple[int, int]] = []
+
+        for row, line in enumerate(f):
+            for col, c in enumerate(line.strip()):
+                engine[row, col] = c
+                if not ("0" <= c <= "9") and c != ".":
+                    parts.append((row, col))
+
+    return engine, parts
+
+
+def neighbors(row: int, col: int) -> Generator[tuple[int, int]]:
+    for r in (-1, 0, 1):
+        for c in (-1, 0, 1):
+            if r or c:
+                yield row + r, col + c
 
 
 if __name__ == "__main__":

@@ -43,6 +43,30 @@ class SetOnceDict(UserDict[T, U]):
             super().__setitem__(key, item)
 
 
+def part1(filename: str) -> int:
+    board1, board2 = boards(filename)
+
+    overlap = set(board1).intersection(board2)
+
+    return min(abs(x) + abs(y) for x, y in overlap)
+
+
+def part2(filename: str) -> int:
+    board1, board2 = boards(filename)
+
+    overlap = set(board1).intersection(board2)
+
+    return min(board1[xy] + board2[xy] for xy in overlap)
+
+
+@functools.cache
+def boards(
+    filename: str,
+) -> tuple[Mapping[tuple[int, int], int], Mapping[tuple[int, int], int]]:
+    steps1, steps2 = parse(filename)
+    return board(steps1), board(steps2)
+
+
 def parse(filename: str) -> tuple[tuple[Step, ...], tuple[Step, ...]]:
     with open(filename) as f:
         steps1 = tuple(Step(s) for s in next(f).split(","))
@@ -67,30 +91,6 @@ def board(steps: tuple[Step, ...]) -> Mapping[tuple[int, int], int]:
                 b[cx, cy] = t
 
     return b
-
-
-@functools.cache
-def boards(
-    filename: str,
-) -> tuple[Mapping[tuple[int, int], int], Mapping[tuple[int, int], int]]:
-    steps1, steps2 = parse(filename)
-    return board(steps1), board(steps2)
-
-
-def part1(filename: str) -> int:
-    board1, board2 = boards(filename)
-
-    overlap = set(board1).intersection(board2)
-
-    return min(abs(x) + abs(y) for x, y in overlap)
-
-
-def part2(filename: str) -> int:
-    board1, board2 = boards(filename)
-
-    overlap = set(board1).intersection(board2)
-
-    return min(board1[xy] + board2[xy] for xy in overlap)
 
 
 if __name__ == "__main__":

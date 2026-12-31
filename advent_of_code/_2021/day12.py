@@ -2,23 +2,6 @@ from collections import Counter
 from collections import defaultdict
 
 
-def parse(filename: str) -> dict[str, set[str]]:
-    paths = []
-    with open(filename) as f:
-        for line in f:
-            s, _, e = line.strip().partition("-")
-            if s != "end" and e != "start":
-                paths.append((s, e))
-            if s != "start" and e != "end":
-                paths.append((e, s))
-
-    caves: dict[str, set[str]] = defaultdict(set)
-    for s, e in paths:
-        caves[s].add(e)
-
-    return caves
-
-
 def part1(filename: str) -> int:
     caves = parse(filename)
 
@@ -67,6 +50,23 @@ def part2(filename: str) -> int:
         return ps
 
     return len(paths("start", Counter()))
+
+
+def parse(filename: str) -> dict[str, set[str]]:
+    paths = []
+    with open(filename) as f:
+        for line in f:
+            s, _, e = line.strip().partition("-")
+            if s != "end" and e != "start":
+                paths.append((s, e))
+            if s != "start" and e != "end":
+                paths.append((e, s))
+
+    caves: dict[str, set[str]] = defaultdict(set)
+    for s, e in paths:
+        caves[s].add(e)
+
+    return caves
 
 
 if __name__ == "__main__":

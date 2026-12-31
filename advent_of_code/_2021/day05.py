@@ -1,3 +1,21 @@
+def part1(filename: str) -> int:
+    return evaluate(filename, 1)
+
+
+def part2(filename: str) -> int:
+    return evaluate(filename, 2)
+
+
+def evaluate(filename: str, part: int) -> int:
+    paths, max_x, max_y = parse(filename, part)
+    grid = [[0] * max_x for _ in range(max_y)]
+    for path in paths:
+        for x, y in path:
+            grid[y][x] += 1
+
+    return sum(cell >= 2 for row in grid for cell in row)
+
+
 def parse(filename: str, part: int) -> tuple[list[list[tuple[int, int]]], int, int]:
     max_x, max_y = 0, 0
     paths = []
@@ -25,24 +43,6 @@ def parse(filename: str, part: int) -> tuple[list[list[tuple[int, int]]], int, i
                 paths.append(list(zip(xs, ys, strict=True)))
 
     return paths, max_x + 1, max_y + 1
-
-
-def evaluate(filename: str, part: int) -> int:
-    paths, max_x, max_y = parse(filename, part)
-    grid = [[0] * max_x for _ in range(max_y)]
-    for path in paths:
-        for x, y in path:
-            grid[y][x] += 1
-
-    return sum(cell >= 2 for row in grid for cell in row)
-
-
-def part1(filename: str) -> int:
-    return evaluate(filename, 1)
-
-
-def part2(filename: str) -> int:
-    return evaluate(filename, 2)
 
 
 if __name__ == "__main__":

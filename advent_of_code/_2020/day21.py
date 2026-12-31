@@ -26,18 +26,15 @@ class IngredientList(NamedTuple):
     allergens: set[Allergen]
 
 
-def parse(
-    filename: str,
-) -> Generator[IngredientList]:
-    with open(filename) as f:
-        for line in f:
-            m = RE.match(line)
-            assert m, line
+def part1(filename: str) -> int:
+    n, _ = execute(filename)
+    return n
 
-            ingredients = {Ingredient(i) for i in m.group(1).split()}
-            allergens = {Allergen(s.strip()) for s in m.group(2).split(",")}
 
-            yield IngredientList(ingredients, allergens)
+def part2(filename: str) -> int:
+    _, s = execute(filename)
+    print(s)
+    return -1
 
 
 @functools.lru_cache(maxsize=1)
@@ -94,15 +91,18 @@ def execute(filename: str) -> tuple[int, str]:
     return p1, p2
 
 
-def part1(filename: str) -> int:
-    n, _ = execute(filename)
-    return n
+def parse(
+    filename: str,
+) -> Generator[IngredientList]:
+    with open(filename) as f:
+        for line in f:
+            m = RE.match(line)
+            assert m, line
 
+            ingredients = {Ingredient(i) for i in m.group(1).split()}
+            allergens = {Allergen(s.strip()) for s in m.group(2).split(",")}
 
-def part2(filename: str) -> int:
-    _, s = execute(filename)
-    print(s)
-    return -1
+            yield IngredientList(ingredients, allergens)
 
 
 if __name__ == "__main__":

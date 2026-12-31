@@ -2,18 +2,6 @@ from collections import Counter
 from itertools import pairwise
 
 
-def parse(filename: str) -> tuple[str, dict[tuple[str, str], str]]:
-    with open(filename) as f:
-        start, raw_rules = f.read().split("\n\n")
-
-    rules = {}
-    for r in raw_rules.splitlines():
-        s, _, e = r.partition(" -> ")
-        rules[s[0], s[1]] = e
-
-    return start, rules
-
-
 def part1(filename: str) -> int:
     return execute(filename, 10)
 
@@ -41,6 +29,18 @@ def execute(filename: str, n: int) -> int:
     mc = c.most_common()
 
     return mc[0][1] - mc[-1][1]
+
+
+def parse(filename: str) -> tuple[str, dict[tuple[str, str], str]]:
+    with open(filename) as f:
+        start, raw_rules = f.read().split("\n\n")
+
+    rules = {}
+    for r in raw_rules.splitlines():
+        s, _, e = r.partition(" -> ")
+        rules[s[0], s[1]] = e
+
+    return start, rules
 
 
 if __name__ == "__main__":

@@ -21,23 +21,6 @@ class MaskCommands(NamedTuple):
     commands: list[Command]
 
 
-def parse(filename: str) -> Generator[MaskCommands]:
-    with open(filename) as f:
-        chunks = iter(f.read().strip().split("mask"))
-        next(chunks)  # blank line
-
-        for chunk in chunks:
-            raw_mask, raw_mems = chunk.split("\n", 1)
-
-            _, _, mask = raw_mask.partition(" = ")
-            mask0 = int(mask.translate({ord("X"): "0"}), 2)
-            mask1 = int(mask.translate({ord("X"): "1"}), 2)
-
-            commands = [Command(int(a), int(v)) for a, v in RE.findall(raw_mems)]
-
-            yield MaskCommands(mask, mask0, mask1, commands)
-
-
 def part1(filename: str) -> int:
     memory: dict[int, int] = {}
     for mc in parse(filename):
@@ -55,6 +38,23 @@ def part2(filename: str) -> int:
                 memory[addr] = c.value
 
     return sum(memory.values())
+
+
+def parse(filename: str) -> Generator[MaskCommands]:
+    with open(filename) as f:
+        chunks = iter(f.read().strip().split("mask"))
+        next(chunks)  # blank line
+
+        for chunk in chunks:
+            raw_mask, raw_mems = chunk.split("\n", 1)
+
+            _, _, mask = raw_mask.partition(" = ")
+            mask0 = int(mask.translate({ord("X"): "0"}), 2)
+            mask1 = int(mask.translate({ord("X"): "1"}), 2)
+
+            commands = [Command(int(a), int(v)) for a, v in RE.findall(raw_mems)]
+
+            yield MaskCommands(mask, mask0, mask1, commands)
 
 
 def apply(mask: str, address: int) -> str:

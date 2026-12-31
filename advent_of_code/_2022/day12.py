@@ -8,20 +8,22 @@ if TYPE_CHECKING:
     from collections.abc import Generator
 
 
-def neighbors(i: int, j: int) -> Generator[tuple[int, int]]:
-    yield i - 1, j
-    yield i, j - 1
-    yield i + 1, j
-    yield i, j + 1
+def part1(filename: str) -> int:
+    graph, starts, end = parse(filename)
+    path = dijkstar.find_path(graph, starts[-1], end)
+    return cast("int", path.total_cost)
 
 
-def val(c: str) -> int:
-    if c == "S":
-        return val("a")
-    elif c == "E":
-        return val("z")
-    else:
-        return ord(c)
+def part2(filename: str) -> int:
+    graph, starts, end = parse(filename)
+
+    m = float("inf")
+    for s in starts:
+        with contextlib.suppress(dijkstar.NoPathError):
+            tc = dijkstar.find_path(graph, s, end).total_cost
+            m = min(m, tc)
+
+    return int(m)
 
 
 def parse(
@@ -59,22 +61,20 @@ def parse(
     return graph, starts, end
 
 
-def part1(filename: str) -> int:
-    graph, starts, end = parse(filename)
-    path = dijkstar.find_path(graph, starts[-1], end)
-    return cast("int", path.total_cost)
+def neighbors(i: int, j: int) -> Generator[tuple[int, int]]:
+    yield i - 1, j
+    yield i, j - 1
+    yield i + 1, j
+    yield i, j + 1
 
 
-def part2(filename: str) -> int:
-    graph, starts, end = parse(filename)
-
-    m = float("inf")
-    for s in starts:
-        with contextlib.suppress(dijkstar.NoPathError):
-            tc = dijkstar.find_path(graph, s, end).total_cost
-            m = min(m, tc)
-
-    return int(m)
+def val(c: str) -> int:
+    if c == "S":
+        return val("a")
+    elif c == "E":
+        return val("z")
+    else:
+        return ord(c)
 
 
 if __name__ == "__main__":

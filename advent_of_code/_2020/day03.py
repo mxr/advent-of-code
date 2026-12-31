@@ -19,13 +19,6 @@ class Map:
         return num_trees
 
 
-def parse(filename: str) -> Map:
-    with open(filename) as f:
-        grid = [[Land(c == "#") for c in line.strip()] for line in f]
-
-    return Map(grid)
-
-
 def part1(filename: str) -> int:
     return parse(filename).traverse()
 
@@ -44,6 +37,13 @@ def part2(filename: str) -> int:
         prod *= m.traverse(cs, rs)
 
     return prod
+
+
+def parse(filename: str) -> Map:
+    with open(filename) as f:
+        grid = [[Land(c == "#") for c in line.strip()] for line in f]
+
+    return Map(grid)
 
 
 if __name__ == "__main__":

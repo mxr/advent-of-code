@@ -1,8 +1,3 @@
-def parse(filename: str) -> str:
-    with open(filename) as f:
-        return f.read()
-
-
 # A for Rock, B for Paper, and C for Scissors.
 # X for Rock, Y for Paper, and Z for Scissors
 WIN = {"X": "C", "Y": "A", "Z": "B"}
@@ -25,23 +20,6 @@ SCORES = {
     "Y": 2,
     "Z": 3,
 }
-
-
-def win(you: str, opponent: str) -> bool:
-    return WIN[you] == opponent
-
-
-def draw(you: str, opponent: str) -> bool:
-    return DRAW[you] == opponent
-
-
-def force(opponent: str, outcome: str) -> str:
-    if outcome == "X":
-        return TO_LOSE[opponent]
-    elif outcome == "Y":
-        return TO_DRAW[opponent]
-    else:
-        return TO_WIN[opponent]
 
 
 def part1(filename: str) -> int:
@@ -67,6 +45,28 @@ def part2(filename: str) -> int:
         score += 6 if win(you, opponent) else 3 if draw(you, opponent) else 0
 
     return score
+
+
+def parse(filename: str) -> str:
+    with open(filename) as f:
+        return f.read()
+
+
+def force(opponent: str, outcome: str) -> str:
+    if outcome == "X":
+        return TO_LOSE[opponent]
+    elif outcome == "Y":
+        return TO_DRAW[opponent]
+    else:
+        return TO_WIN[opponent]
+
+
+def win(you: str, opponent: str) -> bool:
+    return WIN[you] == opponent
+
+
+def draw(you: str, opponent: str) -> bool:
+    return DRAW[you] == opponent
 
 
 if __name__ == "__main__":

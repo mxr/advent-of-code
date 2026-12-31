@@ -5,17 +5,6 @@ from itertools import product
 RE = re.compile(r"-?\d+")
 
 
-def parse(filename: str) -> tuple[tuple[int, int], tuple[int, int]]:
-    with open(filename) as f:
-        line = f.read()
-
-    # target area: x=20..30, y=-10..-5
-    # order is: left right bottom top
-    x1r, x2r, y2r, y1r = RE.findall(line)
-
-    return (int(x1r), int(x2r)), (int(y1r), int(y2r))
-
-
 def part1(filename: str) -> int:
     m, _ = execute(filename)
 
@@ -64,6 +53,17 @@ def execute(filename: str) -> tuple[int, int]:
                 hits.add((xv, yv))
 
     return ypm, len(hits)
+
+
+def parse(filename: str) -> tuple[tuple[int, int], tuple[int, int]]:
+    with open(filename) as f:
+        line = f.read()
+
+    # target area: x=20..30, y=-10..-5
+    # order is: left right bottom top
+    x1r, x2r, y2r, y1r = RE.findall(line)
+
+    return (int(x1r), int(x2r)), (int(y1r), int(y2r))
 
 
 if __name__ == "__main__":

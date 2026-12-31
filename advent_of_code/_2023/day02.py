@@ -12,6 +12,21 @@ RE_GREEN = re.compile(r"(\d+) green")
 RE_BLUE = re.compile(r"(\d+) blue")
 
 
+def part1(filename: str) -> int:
+    return sum(
+        n
+        for n, cnts in parse(filename)
+        if all(r <= 12 and g <= 13 and b <= 14 for (r, g, b) in cnts)
+    )
+
+
+def part2(filename: str) -> int:
+    return sum(
+        math.prod(max(cast("tuple[int, ...]", c)) for c in zip(*cnts, strict=True))
+        for _, cnts in parse(filename)
+    )
+
+
 @functools.cache
 def parse(filename: str) -> tuple[tuple[int, tuple[tuple[int, int, int], ...]], ...]:
     def gen() -> Generator[tuple[int, tuple[tuple[int, int, int], ...]]]:
@@ -33,21 +48,6 @@ def parse(filename: str) -> tuple[tuple[int, tuple[tuple[int, int, int], ...]], 
                 yield n, cnts
 
     return tuple(gen())
-
-
-def part1(filename: str) -> int:
-    return sum(
-        n
-        for n, cnts in parse(filename)
-        if all(r <= 12 and g <= 13 and b <= 14 for (r, g, b) in cnts)
-    )
-
-
-def part2(filename: str) -> int:
-    return sum(
-        math.prod(max(cast("tuple[int, ...]", c)) for c in zip(*cnts, strict=True))
-        for _, cnts in parse(filename)
-    )
 
 
 if __name__ == "__main__":

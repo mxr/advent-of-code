@@ -6,6 +6,33 @@ if TYPE_CHECKING:
     from collections.abc import Generator
 
 
+class Dir(Enum):
+    N = 1
+    E = 2
+    S = 3
+    W = 4
+
+
+def part1(filename: str) -> int:
+    b = parse(filename)
+
+    return len(traverse(b)) // 2
+
+
+def part2(filename: str) -> int:
+    b = parse(filename)
+
+    loop = traverse(b)
+
+    # adapted from reddit
+    # gaussian formula (shoelace theorem) minus the area added by the loop itself
+    a2 = 0
+    for i, (r1, c1) in enumerate(loop):
+        r2, c2 = loop[(i + 1) % len(loop)]
+        a2 += (c1 + c2) * (r2 - r1)
+    return (abs(a2) - len(loop)) // 2 + 1
+
+
 @functools.cache
 def parse(filename: str) -> tuple[tuple[str, ...], ...]:
     def gen() -> Generator[tuple[str, ...]]:
@@ -14,13 +41,6 @@ def parse(filename: str) -> tuple[tuple[str, ...], ...]:
                 yield tuple(line.rstrip())
 
     return tuple(gen())
-
-
-class Dir(Enum):
-    N = 1
-    E = 2
-    S = 3
-    W = 4
 
 
 @functools.cache
@@ -79,26 +99,6 @@ def traverse(
                 r, d = r + 1, Dir.S
 
     return loop
-
-
-def part1(filename: str) -> int:
-    b = parse(filename)
-
-    return len(traverse(b)) // 2
-
-
-def part2(filename: str) -> int:
-    b = parse(filename)
-
-    loop = traverse(b)
-
-    # adapted from reddit
-    # gaussian formula (shoelace theorem) minus the area added by the loop itself
-    a2 = 0
-    for i, (r1, c1) in enumerate(loop):
-        r2, c2 = loop[(i + 1) % len(loop)]
-        a2 += (c1 + c2) * (r2 - r1)
-    return (abs(a2) - len(loop)) // 2 + 1
 
 
 if __name__ == "__main__":

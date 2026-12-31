@@ -5,15 +5,17 @@ if TYPE_CHECKING:
     from collections.abc import Generator
 
 
-def parse(filename: str) -> Generator[tuple[str, str]]:
-    with open(filename) as f:
-        for raw in f:
-            line = raw.strip()
-            yield line[:-3], line[-3:]
-
-
 def part1(filename: str) -> int:
     return max(seat_ids(filename))
+
+
+def part2(filename: str) -> int:
+    sids = sorted(seat_ids(filename))
+    for c, n in pairwise(sids):
+        if n - c == 2:
+            return c + 1
+
+    return -1
 
 
 def seat_ids(filename: str) -> Generator[int]:
@@ -39,13 +41,11 @@ def binsearch(enc: str, cap_char: str) -> int:
     return lo
 
 
-def part2(filename: str) -> int:
-    sids = sorted(seat_ids(filename))
-    for c, n in pairwise(sids):
-        if n - c == 2:
-            return c + 1
-
-    return -1
+def parse(filename: str) -> Generator[tuple[str, str]]:
+    with open(filename) as f:
+        for raw in f:
+            line = raw.strip()
+            yield line[:-3], line[-3:]
 
 
 if __name__ == "__main__":

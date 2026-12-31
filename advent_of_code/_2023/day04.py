@@ -6,6 +6,20 @@ if TYPE_CHECKING:
     from collections.abc import Generator
 
 
+def part1(filename: str) -> int:
+    return sum(1 << (p - 1) if p else 0 for _, p in parse(filename))
+
+
+def part2(filename: str) -> int:
+    counts: Counter[int] = Counter()
+    for c, p in parse(filename):
+        counts[c] += 1
+        for i in range(c + 1, c + p + 1):
+            counts[i] += counts[c]
+
+    return sum(counts.values())
+
+
 @functools.cache
 def parse(filename: str) -> tuple[tuple[int, int], ...]:
     def gen() -> Generator[tuple[int, int]]:
@@ -23,20 +37,6 @@ def parse(filename: str) -> tuple[tuple[int, int], ...]:
                 )
 
     return tuple(gen())
-
-
-def part1(filename: str) -> int:
-    return sum(1 << (p - 1) if p else 0 for _, p in parse(filename))
-
-
-def part2(filename: str) -> int:
-    counts: Counter[int] = Counter()
-    for c, p in parse(filename):
-        counts[c] += 1
-        for i in range(c + 1, c + p + 1):
-            counts[i] += counts[c]
-
-    return sum(counts.values())
 
 
 if __name__ == "__main__":

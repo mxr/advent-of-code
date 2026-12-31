@@ -6,10 +6,16 @@ ADD = 1
 HALT = 99
 
 
-@functools.cache
-def parse(filename: str) -> tuple[int, ...]:
-    with open(filename) as f:
-        return tuple(int(n) for n in f.read().split(","))
+def part1(filename: str) -> int:
+    return run(filename, 12, 2)
+
+
+def part2(filename: str) -> int:
+    for noun in range(100):
+        for verb in range(100):
+            if run(filename, noun, verb) == 19690720:
+                return 100 * noun + verb
+    return 0
 
 
 def run(filename: str, noun: int, verb: int) -> int:
@@ -26,16 +32,10 @@ def run(filename: str, noun: int, verb: int) -> int:
     return ops[0]
 
 
-def part1(filename: str) -> int:
-    return run(filename, 12, 2)
-
-
-def part2(filename: str) -> int:
-    for noun in range(100):
-        for verb in range(100):
-            if run(filename, noun, verb) == 19690720:
-                return 100 * noun + verb
-    return 0
+@functools.cache
+def parse(filename: str) -> tuple[int, ...]:
+    with open(filename) as f:
+        return tuple(int(n) for n in f.read().split(","))
 
 
 if __name__ == "__main__":

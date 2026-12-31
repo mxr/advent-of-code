@@ -9,17 +9,6 @@ if TYPE_CHECKING:
 RE = re.compile("#+")
 
 
-@functools.cache
-def parse(filename: str) -> tuple[tuple[str, tuple[int, ...]], ...]:
-    def gen() -> Generator[tuple[str, tuple[int, ...]]]:
-        with open(filename) as solve:
-            for line in solve:
-                springs, _, rnums = line.partition(" ")
-                yield springs, tuple(int(rn) for rn in rnums.split(","))
-
-    return tuple(gen())
-
-
 def part1(filename: str) -> int:
     return sum(
         tuple(len(m.group()) for m in RE.finditer(way)) == ns
@@ -42,6 +31,17 @@ def ways(s: str) -> tuple[str, ...]:
 
 def part2(filename: str) -> int:
     return sum(numways2("?".join((s,) * 5), ns * 5) for s, ns in parse(filename))
+
+
+@functools.cache
+def parse(filename: str) -> tuple[tuple[str, tuple[int, ...]], ...]:
+    def gen() -> Generator[tuple[str, tuple[int, ...]]]:
+        with open(filename) as solve:
+            for line in solve:
+                springs, _, rnums = line.partition(" ")
+                yield springs, tuple(int(rn) for rn in rnums.split(","))
+
+    return tuple(gen())
 
 
 # dp solution, inspired by reddit

@@ -8,6 +8,17 @@ if TYPE_CHECKING:
 RE = re.compile(r"\d+")
 
 
+def part1(filename: str) -> int:
+    return sum(
+        n1 <= n3 <= n4 <= n2 or n3 <= n1 <= n2 <= n4
+        for n1, n2, n3, n4 in parse(filename)
+    )
+
+
+def part2(filename: str) -> int:
+    return sum(n1 <= n3 <= n2 or n3 <= n1 <= n4 for n1, n2, n3, n4 in parse(filename))
+
+
 @functools.cache
 def parse(filename: str) -> tuple[tuple[int, int, int, int], ...]:
     def gen() -> Generator[tuple[int, int, int, int]]:
@@ -19,17 +30,6 @@ def parse(filename: str) -> tuple[tuple[int, int, int, int], ...]:
                 yield int(m[0]), int(m[1]), int(m[2]), int(m[3])
 
     return tuple(gen())
-
-
-def part1(filename: str) -> int:
-    return sum(
-        n1 <= n3 <= n4 <= n2 or n3 <= n1 <= n2 <= n4
-        for n1, n2, n3, n4 in parse(filename)
-    )
-
-
-def part2(filename: str) -> int:
-    return sum(n1 <= n3 <= n2 or n3 <= n1 <= n4 for n1, n2, n3, n4 in parse(filename))
 
 
 if __name__ == "__main__":

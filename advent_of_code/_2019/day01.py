@@ -1,16 +1,6 @@
 import functools
 
 
-@functools.cache
-def parse(filename: str) -> tuple[int, ...]:
-    with open(filename) as f:
-        return tuple(int(line) for line in f)
-
-
-def fuel(mass: int) -> int:
-    return int(mass / 3 - 2)
-
-
 def part1(filename: str) -> int:
     return sum(fuel(m) for m in parse(filename))
 
@@ -24,6 +14,16 @@ def part2(filename: str) -> int:
             this_fuel = fuel(this_fuel)
 
     return total
+
+
+@functools.cache
+def parse(filename: str) -> tuple[int, ...]:
+    with open(filename) as f:
+        return tuple(int(line) for line in f)
+
+
+def fuel(mass: int) -> int:
+    return int(mass / 3 - 2)
 
 
 if __name__ == "__main__":

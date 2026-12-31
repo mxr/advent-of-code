@@ -5,12 +5,6 @@ WIDTH = 25
 HEIGHT = 6
 
 
-@functools.cache
-def parse(filename: str) -> str:
-    with open(filename) as f:
-        return f.read().strip()
-
-
 def part1(filename: str) -> int:
     minlayer = min(
         batched(parse(filename), WIDTH * HEIGHT, strict=True),
@@ -39,6 +33,12 @@ def part2(filename: str) -> int:
         print(*row, sep="")
 
     return -1
+
+
+@functools.cache
+def parse(filename: str) -> str:
+    with open(filename) as f:
+        return f.read().strip()
 
 
 if __name__ == "__main__":

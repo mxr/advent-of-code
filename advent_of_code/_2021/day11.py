@@ -10,6 +10,9 @@ class Map:
         self.height, self.width = len(self.grid), len(self.grid[0])
         self.steps = 0
 
+    def all_flashed(self) -> bool:
+        return all(self.grid[i][j] == 0 for i, j in self._loop_coords())
+
     def step(self) -> int:
         self.steps += 1
 
@@ -31,9 +34,6 @@ class Map:
 
         return len(flashed)
 
-    def all_flashed(self) -> bool:
-        return all(self.grid[i][j] == 0 for i, j in self._loop_coords())
-
     def _loop_coords(self) -> Generator[tuple[int, int]]:
         for i in range(self.height):
             for j in range(self.width):
@@ -50,13 +50,6 @@ class Map:
                     yield ni, nj
 
 
-def parse(filename: str) -> Map:
-    with open(filename) as f:
-        grid = [[int(n) for n in line.strip()] for line in f]
-
-    return Map(grid)
-
-
 def part1(filename: str) -> int:
     m = parse(filename)
 
@@ -70,6 +63,13 @@ def part2(filename: str) -> int:
         m.step()
 
     return m.steps
+
+
+def parse(filename: str) -> Map:
+    with open(filename) as f:
+        grid = [[int(n) for n in line.strip()] for line in f]
+
+    return Map(grid)
 
 
 if __name__ == "__main__":

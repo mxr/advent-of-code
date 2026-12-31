@@ -6,11 +6,6 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
 
 
-def parse(filename: str) -> str:
-    with open(filename) as f:
-        return f.read().strip()
-
-
 def part1(filename: str) -> int:
     return execute(filename).version
 
@@ -31,6 +26,11 @@ def execute(filename: str) -> Packet:
 
     p, _ = parse_packet(packet)
     return p
+
+
+def parse(filename: str) -> str:
+    with open(filename) as f:
+        return f.read().strip()
 
 
 def parse_packet(packet: str) -> tuple[Packet, int]:

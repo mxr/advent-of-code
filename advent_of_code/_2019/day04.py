@@ -3,13 +3,6 @@ from collections import Counter
 from itertools import pairwise
 
 
-@functools.cache
-def parse(filename: str) -> tuple[int, int]:
-    with open(filename) as f:
-        rl, _, rh = f.read().partition("-")
-    return int(rl), int(rh)
-
-
 def part1(filename: str) -> int:
     lo, hi = parse(filename)
 
@@ -39,6 +32,13 @@ def part2(filename: str) -> int:
         )
 
     return total
+
+
+@functools.cache
+def parse(filename: str) -> tuple[int, int]:
+    with open(filename) as f:
+        rl, _, rh = f.read().partition("-")
+    return int(rl), int(rh)
 
 
 if __name__ == "__main__":

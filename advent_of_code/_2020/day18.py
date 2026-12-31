@@ -54,22 +54,22 @@ class Expr:
         return s[0]
 
 
-def parse(filename: str) -> Generator[Expr]:
-    with open(filename) as f:
-        for line in f:
-            yield Expr(line.strip())
-
-
-def execute(filename: str, precedence: dict[str, int]) -> int:
-    return sum(expr.evaluate(precedence) for expr in parse(filename))
-
-
 def part1(filename: str) -> int:
     return execute(filename, {"+": 1, "*": 1})
 
 
 def part2(filename: str) -> int:
     return execute(filename, {"+": 2, "*": 1})
+
+
+def execute(filename: str, precedence: dict[str, int]) -> int:
+    return sum(expr.evaluate(precedence) for expr in parse(filename))
+
+
+def parse(filename: str) -> Generator[Expr]:
+    with open(filename) as f:
+        for line in f:
+            yield Expr(line.strip())
 
 
 if __name__ == "__main__":

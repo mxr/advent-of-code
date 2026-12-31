@@ -19,6 +19,9 @@ class Cubes:
             for j, c in enumerate(line):
                 self.cubes[(i, j, *(0,) * self.extras)] = c
 
+    def count(self) -> int:
+        return sum(c == "#" for c in self.cubes.values())
+
     def cycle(self) -> None:
         new_cubes = self.cubes.copy()
 
@@ -52,9 +55,6 @@ class Cubes:
 
         self.cubes = new_cubes
 
-    def count(self) -> int:
-        return sum(c == "#" for c in self.cubes.values())
-
     def _neighbors(self, x: int, y: int, *zs: int) -> Generator[str]:
         for xd, yd, *zds in self.deltas:
             yield self.cubes[
@@ -62,11 +62,12 @@ class Cubes:
             ]
 
 
-def parse(filename: str, dims: int) -> Cubes:
-    with open(filename) as f:
-        cubes = Cubes(f.read().splitlines(), dims)
+def part1(filename: str) -> int:
+    return execute(filename, 3)
 
-    return cubes
+
+def part2(filename: str) -> int:
+    return execute(filename, 4)
 
 
 def execute(filename: str, dims: int) -> int:
@@ -76,12 +77,11 @@ def execute(filename: str, dims: int) -> int:
     return cubes.count()
 
 
-def part1(filename: str) -> int:
-    return execute(filename, 3)
+def parse(filename: str, dims: int) -> Cubes:
+    with open(filename) as f:
+        cubes = Cubes(f.read().splitlines(), dims)
 
-
-def part2(filename: str) -> int:
-    return execute(filename, 4)
+    return cubes
 
 
 if __name__ == "__main__":

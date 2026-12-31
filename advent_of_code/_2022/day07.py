@@ -18,8 +18,8 @@ class WithName(Protocol):
 class SetWithAccessor[T: WithName]:
     _items: dict[str, T] = field(default_factory=dict)
 
-    def add(self, node: T) -> None:
-        self._items[node.name] = node
+    def __bool__(self) -> bool:
+        return bool(self._items)
 
     def __getitem__(self, name: str) -> T:
         return self._items[name]
@@ -27,8 +27,8 @@ class SetWithAccessor[T: WithName]:
     def __iter__(self) -> Generator[T]:
         yield from self._items.values()
 
-    def __bool__(self) -> bool:
-        return bool(self._items)
+    def add(self, node: T) -> None:
+        self._items[node.name] = node
 
 
 @dataclass
@@ -43,6 +43,26 @@ class Node:
     @override
     def __hash__(self) -> int:
         return hash(self.name)
+
+
+def part1(filename: str) -> int:
+    return sum(s for s in dir_sizes(filename) if s < 100000)
+
+
+def part2(filename: str) -> int:
+    ds = sorted(dir_sizes(filename))
+
+    target = 30000000 - (70000000 - ds[-1])
+    i = bisect.bisect(ds, target)
+
+    return ds[i]
+
+
+@functools.cache
+def dir_sizes(filename: str) -> tuple[int, ...]:
+    root = parse(filename)
+    _ = set_sizes(root)
+    return tuple(gen_dir_sizes(root))
 
 
 def parse(filename: str) -> Node:
@@ -86,26 +106,6 @@ def gen_dir_sizes(root: Node) -> Generator[int]:
     yield root.size
     for c in root.children:
         yield from gen_dir_sizes(c)
-
-
-@functools.cache
-def dir_sizes(filename: str) -> tuple[int, ...]:
-    root = parse(filename)
-    _ = set_sizes(root)
-    return tuple(gen_dir_sizes(root))
-
-
-def part1(filename: str) -> int:
-    return sum(s for s in dir_sizes(filename) if s < 100000)
-
-
-def part2(filename: str) -> int:
-    ds = sorted(dir_sizes(filename))
-
-    target = 30000000 - (70000000 - ds[-1])
-    i = bisect.bisect(ds, target)
-
-    return ds[i]
 
 
 if __name__ == "__main__":
